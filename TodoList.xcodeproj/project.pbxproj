@@ -33,7 +33,6 @@
 			isa = PBXGroup;
 			children = (
 				DAE43A592F316FBC0073A1B5 /* TodoList */,
-				DAE43A582F316FBC0073A1B5 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
