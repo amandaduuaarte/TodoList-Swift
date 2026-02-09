@@ -25,4 +25,14 @@ class ListViewModel: ObservableObject {
     func moveItem(from: IndexSet, to: Int){
         items.move(fromOffsets: from, toOffset: to)
     }
+    
+    func addItem(title: String){
+        items.append(ItemModel(title: title, isCompleted: false))
+    }
+    
+    func handleItemCompletion(item: ItemModel){
+        if let index = items.firstIndex(where: {$0.id == item.id}) {
+            items[index] = item.updateIsComplete()
+        }
+    }
 }
