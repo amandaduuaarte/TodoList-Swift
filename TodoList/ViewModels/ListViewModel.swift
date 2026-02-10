@@ -2,20 +2,23 @@
 import Foundation
 
 class ListViewModel: ObservableObject {
-    @Published var items:[ItemModel] = []
+    let itemsKey: String = "savedItems"
+    @Published var items:[ItemModel] = []{
+        didSet {
+            saveItems()
+        }
+    }
     
     init(){
         getItems()
     }
     
     func getItems(){
-        let newItems = [
-            ItemModel(title: "This is the first item", isCompleted: true),
-            ItemModel(title: "This is the second item", isCompleted: false),
-            ItemModel(title: "This is the third item", isCompleted: true),
-        ]
+        guard let data = UserDefaults.standard.data(forKey: itemsKey),
+              let decodedItems = try? JSONDecoder().decode([ItemModel].self, from: data)
+        else { return }
         
-        items.append(contentsOf: newItems)
+        self.items = decodedItems
     }
     
     func deleteItems(indexSet: IndexSet) {
@@ -33,6 +36,12 @@ class ListViewModel: ObservableObject {
     func handleItemCompletion(item: ItemModel){
         if let index = items.firstIndex(where: {$0.id == item.id}) {
             items[index] = item.updateIsComplete()
+        }
+    }
+    
+    func saveItems(){
+        if let encodedData = try? JSONEncoder().encode(items) {
+            UserDefaults.standard.set(encodedData, forKey: itemsKey)
         }
     }
 }
