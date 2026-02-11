@@ -13,7 +13,7 @@ struct AddView: View {
             TextField("Type something here...", text: $textFieldText)
                 .padding(.horizontal)
                 .frame(height: 55)
-                .background(Color(cgColor: CGColor(red: 240/255, green: 240/255, blue: 240/255, alpha: 1)))
+                .background(Color(UIColor.secondarySystemBackground))
                 .cornerRadius(10)
             
             Button(action: addNewItem, label: {
