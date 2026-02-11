@@ -1,17 +1,17 @@
-//
-//  TodoListApp.swift
-//  TodoList
-//
-//  Created by Amanda Duarte Macedo on 02/02/26.
-//
-
 import SwiftUI
 
 @main
 struct TodoListApp: App {
+    
+    @StateObject var listViewModel: ListViewModel = ListViewModel()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationView {
+                ListView()
+            }
+            .navigationViewStyle(StackNavigationViewStyle())
+            .environmentObject(listViewModel)
         }
     }
 }
